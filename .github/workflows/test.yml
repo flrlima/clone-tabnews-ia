@@ -1,0 +1,36 @@
+name: Test
+
+on:
+  pull_request:
+
+concurrency:
+  group: test-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Vitest (integração)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Não instala os hooks do Husky no CI (não há commits sendo feitos aqui).
+      HUSKY: 0
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # npm test = next build && vitest run (a suíte sobe e derruba o servidor).
+      - name: Run npm test
+        run: npm test
