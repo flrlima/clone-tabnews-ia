@@ -21,7 +21,8 @@ export default function Home() {
 
         <h1 className="hero__title">
           Estamos construindo um produto de{" "}
-          <span className="hero__highlight">muito valor</span> para o seu negócio
+          <span className="hero__highlight">muito valor</span> para o seu
+          negócio
         </h1>
 
         <p className="hero__subtitle">

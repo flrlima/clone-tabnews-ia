@@ -1,0 +1,17 @@
+# Dependências e artefatos de build
+node_modules
+.next
+out
+build
+coverage
+
+# Arquivos gerados
+package-lock.json
+skills-lock.json
+
+# Conteúdo de terceiros (skills de agentes) e atalhos
+.agents
+.claude
+
+# Tipos gerados pelo Next.js
+next-env.d.ts
