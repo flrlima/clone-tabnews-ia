@@ -44,7 +44,8 @@ skills-lock.json     # versões das skills instaladas
 eslint.config.mjs    # ESLint flat config
 .prettierrc.json     # regras de formatação
 .prettierignore      # o que o Prettier não deve tocar
-package.json
+.husky/pre-commit    # hook que executa o lint-staged
+package.json         # scripts, deps e config do lint-staged
 .gitignore           # ignora node_modules e .next
 ```
 
@@ -56,5 +57,6 @@ package.json
 - **Estilos**: centralizados em `app/globals.css`, com variáveis CSS em `:root` e sobrescritas em `@media (prefers-color-scheme: dark)`. Sem Tailwind ou bibliotecas de UI instaladas.
 - **Performance em componentes client-side**: animações e componentes decorativos pesados devem usar `next/dynamic` com `ssr: false`, carregar após `requestIdleCallback` e respeitar `prefers-reduced-motion` (ver `app/confetti.js`).
 - **Qualidade antes de commitar**: rodar `npm run lint` e `npm run format:check` (ou `npm run format`). O `next build` **não** executa o lint: o `next lint` foi removido no Next 16.
+- **Hooks de git**: o `pre-commit` (Husky, em `.husky/pre-commit`) roda `lint-staged` apenas nos arquivos staged — `eslint --fix` + `prettier --write` em JS/TS e `prettier --write` em CSS/MD/JSON. O Husky é instalado pelo script `prepare` após `npm install`; não use `--no-verify` sem necessidade.
 - **Formatação**: o Prettier é a fonte da verdade do estilo (aspas duplas, `;`, 2 espaços, 80 colunas, LF). Não ajustar formatação manualmente; não reformatar `.agents`, `.claude`, `package-lock.json` e `skills-lock.json` (listados no `.prettierignore`).
 - **Segredos**: o repositório é público; nunca commitar chaves ou segredos.
