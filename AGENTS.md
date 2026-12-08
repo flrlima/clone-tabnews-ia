@@ -14,30 +14,47 @@ Este arquivo fornece orientações para agentes de IA que trabalham neste reposi
 - **Framework:** Next.js `16.2.12` (App Router + Turbopack)
 - **React:** `^19.0.0` (react e react-dom)
 - **Gerenciador de pacotes:** npm
+- **Lint:** ESLint 9 (flat config) + `eslint-config-next/core-web-vitals`
+- **Formatação:** Prettier 3 (integrado ao ESLint via `eslint-config-prettier`)
 
 ## Comandos
 
 ```bash
-npm run dev      # servidor de desenvolvimento em http://localhost:3000
-npm run build    # build de produção (Turbopack)
-npm run start    # serve o build de produção
+npm run dev          # servidor de desenvolvimento em http://localhost:3000
+npm run build        # build de produção (Turbopack)
+npm run start        # serve o build de produção
+npm run lint         # ESLint em todo o projeto
+npm run format       # Prettier --write (aplica formatação)
+npm run format:check # Prettier --check (falha se algo estiver fora do padrão)
 ```
 
 ## Estrutura
 
 ```
 app/
-  layout.js       # layout raiz com metadata (Server Component)
-  page.js         # página inicial (rota /)
-  globals.css     # estilos globais
+  layout.js          # layout raiz com metadata e viewport (Server Component)
+  page.js            # página inicial (rota /)
+  confetti.js        # gate client-side: agenda o carregamento do confete
+  confetti-canvas.js # canvas do react-confetti (chunk carregado sob demanda)
+  globals.css        # estilos globais (variáveis, tema claro/escuro)
+  icon.svg           # favicon
+.agents/skills/      # skills de agentes (conteúdo de terceiros, ignorado pelo Prettier)
+.claude/skills/      # symlink para .agents/skills
+skills-lock.json     # versões das skills instaladas
+eslint.config.mjs    # ESLint flat config
+.prettierrc.json     # regras de formatação
+.prettierignore      # o que o Prettier não deve tocar
 package.json
-.gitignore        # ignora node_modules e .next
+.gitignore           # ignora node_modules e .next
 ```
 
 ## Convenções do projeto
 
 - **App Router**: todas as páginas e layouts ficam em `app/`.
 - **Server Components por padrão**: não usar `"use client"` a menos que seja estritamente necessário.
-- **Metadados**: definidos via export `metadata` no `layout.js`.
-- **Estilos**: centralizados em `app/globals.css`. Sem Tailwind ou bibliotecas de UI instaladas.
+- **Metadados**: definidos via exports `metadata` e `viewport` no `layout.js`.
+- **Estilos**: centralizados em `app/globals.css`, com variáveis CSS em `:root` e sobrescritas em `@media (prefers-color-scheme: dark)`. Sem Tailwind ou bibliotecas de UI instaladas.
+- **Performance em componentes client-side**: animações e componentes decorativos pesados devem usar `next/dynamic` com `ssr: false`, carregar após `requestIdleCallback` e respeitar `prefers-reduced-motion` (ver `app/confetti.js`).
+- **Qualidade antes de commitar**: rodar `npm run lint` e `npm run format:check` (ou `npm run format`). O `next build` **não** executa o lint: o `next lint` foi removido no Next 16.
+- **Formatação**: o Prettier é a fonte da verdade do estilo (aspas duplas, `;`, 2 espaços, 80 colunas, LF). Não ajustar formatação manualmente; não reformatar `.agents`, `.claude`, `package-lock.json` e `skills-lock.json` (listados no `.prettierignore`).
 - **Segredos**: o repositório é público; nunca commitar chaves ou segredos.
