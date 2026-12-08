@@ -45,6 +45,7 @@ eslint.config.mjs    # ESLint flat config
 .prettierrc.json     # regras de formatação
 .prettierignore      # o que o Prettier não deve tocar
 .husky/pre-commit    # hook que executa o lint-staged
+.github/workflows/   # CI: lint.yml roda ESLint + Prettier em pull requests
 package.json         # scripts, deps e config do lint-staged
 .gitignore           # ignora node_modules e .next
 ```
