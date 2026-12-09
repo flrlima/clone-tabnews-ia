@@ -4,7 +4,7 @@ import PlaytimeGames from "./passa-tempo/PlaytimeGames";
 const highlights = [
   { label: "Next.js + React", tone: "sky" },
   { label: "Performance", tone: "violet" },
-  { label: "Feito com IA", tone: "amber" },
+  { label: "Feito com Engenharia de IA", tone: "amber" },
   { label: "Código aberto", tone: "emerald" },
 ];
 
@@ -55,18 +55,6 @@ export default function Home() {
               ))}
             </ul>
           </section>
-
-          <aside className="playtime-prompt" aria-labelledby="playtime-prompt">
-            <span className="playtime-prompt__icon" aria-hidden="true">
-              ✦
-            </span>
-            <h2 className="playtime-prompt__title" id="playtime-prompt">
-              Enquanto aguarda, que tal uma partida?
-            </h2>
-            <p className="playtime-prompt__description">
-              Faça uma pausa rápida com os jogos que preparamos para você.
-            </p>
-          </aside>
         </div>
 
         <PlaytimeGames />
