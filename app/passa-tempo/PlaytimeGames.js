@@ -1,10 +1,19 @@
+import GameCard from "./GameCard";
+
 const games = [
   {
     name: "Jogo da velha",
     description: "Desafie alguém para uma partida clássica.",
     href: "/passa-tempo/jogo-da-velha",
     icon: "× ○",
-    status: "Jogue agora",
+    actionLabel: "Jogue agora",
+  },
+  {
+    name: "Jogo da cobrinha",
+    description: "Coma as frutas e tente não bater.",
+    href: "/passa-tempo/jogo-da-cobrinha",
+    icon: "🐍",
+    actionLabel: "Jogue agora",
   },
 ];
 
@@ -13,35 +22,19 @@ export default function PlaytimeGames() {
     <section className="playtime" aria-labelledby="playtime-title">
       <div className="playtime__heading">
         <div>
-          <p className="playtime__eyebrow">Pausa para diversão</p>
+          <p className="playtime__eyebrow">Para sua diversão</p>
           <h2 className="playtime__title" id="playtime-title">
-            Jogos rápidos
+            Enquanto aguarda, que tal uma partida?
           </h2>
         </div>
         <p className="playtime__description">
-          Uma partida leve para dar um intervalo no seu dia.
+          Faça uma pausa rápida com os jogos que preparamos para você.
         </p>
       </div>
 
       <ul className="game-list">
         {games.map((game) => (
-          <li className="game-list__item" key={game.name}>
-            <a className="game-card" href={game.href}>
-              <span className="game-card__icon" aria-hidden="true">
-                {game.icon}
-              </span>
-              <span className="game-card__content">
-                <span className="game-card__name">{game.name}</span>
-                <span className="game-card__description">
-                  {game.description}
-                </span>
-                <span className="game-card__action">
-                  {game.status}
-                  <span aria-hidden="true">→</span>
-                </span>
-              </span>
-            </a>
-          </li>
+          <GameCard key={game.name} {...game} />
         ))}
       </ul>
     </section>
