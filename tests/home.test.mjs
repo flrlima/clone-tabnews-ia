@@ -19,6 +19,17 @@ describe("GET /", () => {
 
     const html = await response.text();
     expect(html).toContain("Em construção");
+    expect(html).toContain("Enquanto aguarda, que tal uma partida?");
+    expect(html).toContain("Jogo da velha");
+  });
+});
+
+describe("GET /passa-tempo/jogo-da-velha", () => {
+  it("exibe o jogo da velha", async () => {
+    const response = await fetch(`${server.baseUrl}/passa-tempo/jogo-da-velha`);
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain("Tabuleiro do jogo da velha");
   });
 });
 
