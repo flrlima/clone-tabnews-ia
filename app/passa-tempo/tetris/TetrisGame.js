@@ -209,85 +209,119 @@ export default function TetrisGame() {
         {statusMessage}
       </p>
 
-      <div className="tetris-game__play-area">
-        <div
-          className="tetris-game__board"
-          role="group"
-          aria-label="Tabuleiro de Tetris com 10 colunas e 20 linhas"
-          aria-describedby="tetris-instructions"
-          tabIndex={0}
-        >
-          {boardCells.map(({ x, y }, index) => {
-            const pieceType = game.board[y][x];
-            const isActive = activeCells.has(index);
-            const isGhost = ghostCells.has(index);
-            const cellType = pieceType
-              ? pieceType
-              : isActive
-                ? game.active?.type
-                : isGhost
+      <div className="tetris-game__layout">
+        <div className="tetris-game__play-area">
+          <div
+            className="tetris-game__board"
+            role="group"
+            aria-label="Tabuleiro de Tetris com 10 colunas e 20 linhas"
+            aria-describedby="tetris-instructions"
+            tabIndex={0}
+          >
+            {boardCells.map(({ x, y }, index) => {
+              const pieceType = game.board[y][x];
+              const isActive = activeCells.has(index);
+              const isGhost = ghostCells.has(index);
+              const cellType = pieceType
+                ? pieceType
+                : isActive
                   ? game.active?.type
-                  : null;
-            const cellClass = [
-              "tetris-game__cell",
-              cellType && `tetris-game__cell--${cellType.toLowerCase()}`,
-              isActive && "tetris-game__cell--active",
-              !pieceType && !isActive && isGhost && "tetris-game__cell--ghost",
-            ]
-              .filter(Boolean)
-              .join(" ");
+                  : isGhost
+                    ? game.active?.type
+                    : null;
+              const cellClass = [
+                "tetris-game__cell",
+                cellType && `tetris-game__cell--${cellType.toLowerCase()}`,
+                isActive && "tetris-game__cell--active",
+                !pieceType &&
+                  !isActive &&
+                  isGhost &&
+                  "tetris-game__cell--ghost",
+              ]
+                .filter(Boolean)
+                .join(" ");
 
-            return (
-              <span
-                aria-hidden="true"
-                className={cellClass}
-                key={`${x}-${y}`}
-              />
-            );
-          })}
-        </div>
-
-        <aside className="tetris-game__sidebar" aria-label="Estatísticas">
-          <div className="tetris-game__next">
-            <h2>Próxima peça</h2>
-            <div
-              className="tetris-game__preview"
-              role="img"
-              aria-label={`Próxima peça: ${pieceNames[game.queue[0]]}`}
-            >
-              {Array.from({ length: 16 }, (_, index) => {
-                const isPiece = nextCells.has(index);
-                const typeClass = isPiece
-                  ? ` tetris-game__cell--${game.queue[0].toLowerCase()}`
-                  : "";
-                return (
-                  <span
-                    aria-hidden="true"
-                    className={`tetris-game__preview-cell${typeClass}`}
-                    key={index}
-                  />
-                );
-              })}
-            </div>
+              return (
+                <span
+                  aria-hidden="true"
+                  className={cellClass}
+                  key={`${x}-${y}`}
+                />
+              );
+            })}
           </div>
 
-          <dl className="tetris-game__stats">
-            <div>
-              <dt>Pontos</dt>
-              <dd>{game.score}</dd>
+          <aside
+            className="tetris-game__sidebar"
+            aria-label="Próxima peça e estatísticas"
+          >
+            <div className="tetris-game__next">
+              <h2>Próxima peça</h2>
+              <div
+                className="tetris-game__preview"
+                role="img"
+                aria-label={`Próxima peça: ${pieceNames[game.queue[0]]}`}
+              >
+                {Array.from({ length: 16 }, (_, index) => {
+                  const isPiece = nextCells.has(index);
+                  const typeClass = isPiece
+                    ? ` tetris-game__cell--${game.queue[0].toLowerCase()}`
+                    : "";
+                  return (
+                    <span
+                      aria-hidden="true"
+                      className={`tetris-game__preview-cell${typeClass}`}
+                      key={index}
+                    />
+                  );
+                })}
+              </div>
             </div>
-            <div>
-              <dt>Linhas</dt>
-              <dd>
-                {game.lines}/{LINES_TO_WIN}
-              </dd>
-            </div>
-            <div>
-              <dt>Nível</dt>
-              <dd>{game.level}</dd>
-            </div>
-          </dl>
 
+            <dl className="tetris-game__stats">
+              <div>
+                <dt>Pontos</dt>
+                <dd>{game.score}</dd>
+              </div>
+              <div>
+                <dt>Linhas</dt>
+                <dd>
+                  {game.lines}/{LINES_TO_WIN}
+                </dd>
+              </div>
+              <div>
+                <dt>Nível</dt>
+                <dd>{game.level}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <p className="tetris-game__instructions" id="tetris-instructions">
+          Setas ou A/D movem; ↓ ou S desce; ↑, W ou X gira; Z gira para o outro
+          lado; Espaço derruba; P pausa; R reinicia.
+        </p>
+
+        <div
+          className="tetris-game__touch-controls"
+          role="group"
+          aria-label="Controles táteis do Tetris"
+        >
+          {controlButtons.map(({ action, label, icon }) => (
+            <button
+              className={`tetris-game__control tetris-game__control--${action}`}
+              type="button"
+              key={action}
+              aria-label={label}
+              disabled={game.status !== "playing"}
+              onClick={() => performAction(action)}
+            >
+              {icon}
+            </button>
+          ))}
+        </div>
+
+        <div className="tetris-game__actions">
           <button
             className="tetris-game__button tetris-game__button--primary"
             type="button"
@@ -302,31 +336,7 @@ export default function TetrisGame() {
           >
             Reiniciar
           </button>
-        </aside>
-      </div>
-
-      <p className="tetris-game__instructions" id="tetris-instructions">
-        Setas ou A/D movem; ↓ ou S desce; ↑, W ou X gira; Z gira para o outro
-        lado; Espaço derruba; P pausa; R reinicia.
-      </p>
-
-      <div
-        className="tetris-game__touch-controls"
-        role="group"
-        aria-label="Controles táteis do Tetris"
-      >
-        {controlButtons.map(({ action, label, icon }) => (
-          <button
-            className={`tetris-game__control tetris-game__control--${action}`}
-            type="button"
-            key={action}
-            aria-label={label}
-            disabled={game.status !== "playing"}
-            onClick={() => performAction(action)}
-          >
-            {icon}
-          </button>
-        ))}
+        </div>
       </div>
     </section>
   );
