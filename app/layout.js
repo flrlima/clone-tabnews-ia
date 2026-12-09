@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./passa-tempo/passa-tempo.css";
 
 export const metadata = {
   title: "Em construção · Clone TabNews",
