@@ -15,6 +15,13 @@ const games = [
     icon: "🐍",
     actionLabel: "Jogue agora",
   },
+  {
+    name: "Tetris",
+    description: "Complete linhas e tente chegar a 150.",
+    href: "/passa-tempo/tetris",
+    icon: "▦",
+    actionLabel: "Jogue agora",
+  },
 ];
 
 export default function PlaytimeGames() {
